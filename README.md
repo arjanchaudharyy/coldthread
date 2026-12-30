@@ -1,8 +1,18 @@
 # coldthread
 
-Search old Reddit posts and comments from a database you own. It has a web interface and a JSON API modelled on Arctic Shift.
+Search Reddit posts and comments. It works in two modes:
 
-## Run
+- **Live only:** with no local database, every search goes to PullPush, a public archive. The hosted site uses this mode.
+- **Archive:** with a local database, you also get full-text search over your own data, timelines, export, and a JSON API modelled on Arctic Shift.
+
+Not affiliated with Reddit.
+
+## Run live only
+
+    npm install
+    npm run build && npm start
+
+## Run with an archive
 
     npm install
     npm run import          # 2005-06 to 2007-12, about 1.6 GB on disk
@@ -40,5 +50,7 @@ Live results are not saved, and export does not include them.
 
 ## Limits
 
-SQLite queries run on the server thread, so one slow query delays the others. This is correct for local use.
+In live mode, all visitors share one PullPush rate limit, because the server makes the requests.
+
+SQLite queries run on the server thread, so one slow query delays the others. This is correct for local use of the archive mode.
 Move to Postgres or ClickHouse before public use or before you load the large years.

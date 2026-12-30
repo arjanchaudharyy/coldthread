@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { hasArchive } from "@/lib/archive";
 
 export const metadata: Metadata = { title: "api" };
 const ROUTES = [
@@ -16,6 +18,7 @@ const ROUTES = [
 ];
 
 export default function Docs() {
+  if (!hasArchive()) notFound();
   return (
     <div className="wrap page narrow">
       <h1 className="title">api</h1>

@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { notFound } from "next/navigation";
-import { countBy, countOverTime, coverage, search, total, type Comment, type Post } from "@/lib/archive";
+import { notFound, redirect } from "next/navigation";
+import { countBy, countOverTime, coverage, hasArchive, search, total, type Comment, type Post } from "@/lib/archive";
 import { fmtDay, fmtNum, href, nextMonth } from "@/lib/format";
 import type { Filters, Kind } from "@/lib/query";
 import { CommentRow, PostRow } from "./results";
@@ -8,6 +8,7 @@ import { Timeline } from "./timeline";
 
 /** One page shape for both r/name and u/name. */
 export function Profile({ type, name, kind }: { type: "r" | "u"; name: string; kind: Kind }) {
+  if (!hasArchive()) redirect(href("/search", { source: "live", kind, [type === "r" ? "subreddit" : "author"]: name }));
   const t = total(type === "r" ? "subreddits" : "users", name);
   if (!t) notFound();
   const key = type === "r" ? "subreddit" : "author";

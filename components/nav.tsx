@@ -6,7 +6,8 @@ import { Mark } from "./icons";
 
 const LINKS = [["/search", "search"], ["/subreddits", "subreddits"], ["/users", "users"], ["/docs", "api"]] as const;
 
-export function Nav() {
+/** Only search works without a local database, so the other links are left out. */
+export function Nav({ archive }: { archive: boolean }) {
   const path = usePathname();
   const [hidden, setHidden] = useState(false);
   const last = useRef(0);
@@ -25,7 +26,7 @@ export function Nav() {
       <div className="wrap nav-in">
         <Link href="/" className="brand"><Mark />coldthread</Link>
         <nav aria-label="Main">
-          {LINKS.map(([to, label]) => (
+          {(archive ? LINKS : LINKS.slice(0, 1)).map(([to, label]) => (
             <Link key={to} href={to} aria-current={path.startsWith(to) ? "page" : undefined}>{label}</Link>
           ))}
         </nav>

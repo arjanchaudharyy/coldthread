@@ -1,10 +1,32 @@
 import Link from "next/link";
 import { SearchIcon } from "@/components/icons";
 import { Timeline } from "@/components/timeline";
-import { coverage, totals } from "@/lib/archive";
+import { coverage, hasArchive, totals } from "@/lib/archive";
 import { fmtCompact, fmtMonth, fmtNum, href, nextMonth } from "@/lib/format";
 
+function LiveHome() {
+  return (
+    <section className="wrap hero">
+      <h1>search reddit</h1>
+      <p>find posts and comments by word, user or subreddit</p>
+      <form action="/search">
+        <input type="hidden" name="source" value="live" />
+        <div className="find">
+          <input name="q" placeholder="words, or &quot;an exact phrase&quot;" aria-label="Search words" autoComplete="off" autoFocus />
+          <button><SearchIcon />search</button>
+        </div>
+        <div className="filters">
+          <label>look in<select name="kind"><option value="posts">posts</option><option value="comments">comments</option></select></label>
+          <label>subreddit<input name="subreddit" placeholder="any" autoComplete="off" /></label>
+          <label>user<input name="author" placeholder="any" autoComplete="off" /></label>
+        </div>
+      </form>
+    </section>
+  );
+}
+
 export default function Home() {
+  if (!hasArchive()) return <LiveHome />;
   const c = coverage();
   const subs = totals("subreddits", { limit: 12 });
   const bars = c.months.map((m) => ({

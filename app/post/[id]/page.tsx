@@ -3,12 +3,13 @@ import { notFound } from "next/navigation";
 import { OutIcon } from "@/components/icons";
 import { Author, Score, Sub } from "@/components/results";
 import { Markdown } from "@/components/text";
-import { byIds, commentTree, type Node, type Post } from "@/lib/archive";
+import { byIds, commentTree, hasArchive, type Node, type Post } from "@/lib/archive";
 import { fmtDay, host, plural, safeUrl } from "@/lib/format";
 import { parseId } from "@/lib/query";
 
 type Props = { params: Promise<{ id: string }> };
 async function load({ params }: Props) {
+  if (!hasArchive()) notFound();
   let n: number | undefined;
   try { n = parseId((await params).id); } catch { /* handled as not found */ }
   return { n, post: n === undefined ? undefined : (byIds("posts", [n])[0] as Post | undefined) };

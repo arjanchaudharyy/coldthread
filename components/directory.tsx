@@ -1,9 +1,11 @@
 import Link from "next/link";
-import { totals } from "@/lib/archive";
+import { notFound } from "next/navigation";
+import { hasArchive, totals } from "@/lib/archive";
 import { fmtDay, fmtNum } from "@/lib/format";
 import { SearchIcon } from "./icons";
 
 export function Directory({ type, prefix }: { type: "r" | "u"; prefix?: string }) {
+  if (!hasArchive()) notFound();
   const table = type === "r" ? "subreddits" : "users";
   const rows = totals(table, { prefix, limit: 100 });
   return (

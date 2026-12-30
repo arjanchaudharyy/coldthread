@@ -1,4 +1,4 @@
-import { countBy, countOverTime, byIds, search, totals, type Frequency } from "./archive";
+import { countBy, countOverTime, byIds, hasArchive, search, totals, type Frequency } from "./archive";
 import { BadRequest, parseFilters, parseId, type Kind } from "./query";
 
 type Handler = (get: (k: string) => string | undefined, req: Request) => unknown;
@@ -7,6 +7,7 @@ type Handler = (get: (k: string) => string | undefined, req: Request) => unknown
 export const route = (fn: Handler) => async (req: Request) => {
   const q = new URL(req.url).searchParams;
   const headers = { "access-control-allow-origin": "*" };
+  if (!hasArchive()) return Response.json({ data: null, error: "This site has no local archive, so the API is off." }, { status: 503, headers });
   try {
     const out = await fn((k) => q.get(k) ?? undefined, req);
     return out instanceof Response ? out : Response.json(out, { headers });
