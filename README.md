@@ -37,7 +37,7 @@ Later months are torrents, listed in the Arctic Shift repository.
 ## Live lookup
 
 The search page can also ask PullPush, a public archive with newer data (seen up to October 2026).
-The server sends the search to pullpush.io and keeps answers in memory for ten minutes. PullPush is slow and can miss items.
+The browser sends the search to pullpush.io and keeps answers in memory for ten minutes. PullPush refuses requests from hosting providers such as Vercel. PullPush is slow and can miss items.
 Live results are not saved, and export does not include them.
 
 ## Layout
@@ -50,7 +50,7 @@ Live results are not saved, and export does not include them.
 
 ## Limits
 
-In live mode, all visitors share one PullPush rate limit, because the server makes the requests.
+In live mode, each visitor has their own PullPush rate limit, because the browser makes the requests.
 
 SQLite queries run on the server thread, so one slow query delays the others. This is correct for local use of the archive mode.
 Move to Postgres or ClickHouse before public use or before you load the large years.

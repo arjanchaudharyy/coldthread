@@ -1,4 +1,3 @@
-import "server-only";
 import type { Comment, Post } from "./archive";
 import type { Filters } from "./query";
 import { unescape } from "./parse.mjs";
@@ -47,7 +46,7 @@ async function load(f: Filters, url: string): Promise<Live> {
   } catch (e) {
     return { error: (e as Error).name === "TimeoutError" ? "pullpush took longer than a minute. try again, or add a subreddit or user." : "could not reach pullpush." };
   }
-  if (res.status === 429) return { error: "pullpush is rate limiting this app. wait a minute, then try again." };
+  if (res.status === 429) return { error: "pullpush is rate limiting you. wait a minute, then try again." };
   if (!res.ok) return { error: `pullpush answered with an error (${res.status}). try again later.` };
   let raw: Raw[];
   try {
@@ -67,8 +66,7 @@ async function load(f: Filters, url: string): Promise<Live> {
   return { rows, next: raw.length >= SIZE && last ? key(last).join("_") : null };
 }
 
-const shared = globalThis as unknown as { liveCache?: Map<string, { at: number; value: Promise<Live> }> };
-const cache = (shared.liveCache ??= new Map());
+const cache = new Map<string, { at: number; value: Promise<Live> }>();
 
 /** Search PullPush. Answers are kept for ten minutes, and equal requests share one call. Errors are not kept. */
 export function searchLive(f: Filters, text?: string): Promise<Live> {

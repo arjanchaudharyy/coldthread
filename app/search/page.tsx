@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Suspense } from "react";
 import { DownIcon, SearchIcon } from "@/components/icons";
+import { LiveResults } from "@/components/live";
 import { CommentRow, PostRow } from "@/components/results";
 import { Timeline } from "@/components/timeline";
 import { countOverTime, coverage, hasArchive, search, type Comment, type Post } from "@/lib/archive";
 import { fmtNum, href, nextMonth } from "@/lib/format";
-import { searchLive } from "@/lib/pullpush";
 import { BadRequest, parseFilters, type Filters, type Kind } from "@/lib/query";
 
 export const metadata: Metadata = { title: "search", robots: { index: false } };
@@ -34,23 +33,6 @@ function checkLive(kind: Kind, p: Record<string, string | undefined>): { filters
     if (e instanceof BadRequest) return { error: e.message };
     throw e;
   }
-}
-
-async function LiveResults({ filters: f, text, first, next }: { filters: Filters; text?: string; first?: string; next: Record<string, string | undefined> }) {
-  const r = await searchLive(f, text);
-  if ("error" in r) return <p className="empty" role="alert">{r.error}</p>;
-  const { rows } = r;
-  return (
-    <>
-      <div className="bar-head"><h2>{fmtNum(rows.length)} {rows.length === 1 ? f.kind.slice(0, -1) : f.kind}{r.next || f.cursor ? " on this page" : ""}</h2></div>
-      {rows.map((x) => f.kind === "posts" ? <PostRow key={x.id} post={x as Post} words={f.words} live /> : <CommentRow key={x.id} comment={x as Comment} words={f.words} live />)}
-      {!rows.length && <p className="empty">pullpush has no matching {f.kind}. it can miss items.</p>}
-      <div className="pager">
-        {first && <Link href={first} prefetch={false}>first page</Link>}
-        {r.next && <Link href={href("/search", { ...next, cursor: r.next })} prefetch={false}>next page</Link>}
-      </div>
-    </>
-  );
 }
 
 export default async function Search({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
@@ -88,7 +70,7 @@ export default async function Search({ searchParams }: { searchParams: Promise<R
           <Link href={link({ source: undefined })} prefetch={false} aria-current={live ? undefined : "true"}>this archive</Link>
           <Link href={link({ source: "live" })} prefetch={false} aria-current={live ? "true" : undefined}>live from pullpush</Link>
         </>}
-        {live && <span>{archive ? "newer data, slow." : "a search can take up to a minute."} your search is sent to pullpush.io.</span>}
+        {live && <span>{archive ? "newer data, slow." : "a search can take up to a minute."} your browser sends the search to pullpush.io.</span>}
       </div>
       <div className="tabs">
         <Link prefetch={false} href={link({ kind: undefined })} aria-current={kind === "posts" ? "true" : undefined}>posts</Link>
@@ -96,9 +78,7 @@ export default async function Search({ searchParams }: { searchParams: Promise<R
         {r && !("error" in r) && r.total > 0 && <span className="get"><DownIcon /><a href={file("csv")}>csv</a><a href={file("jsonl")}>jsonl</a></span>}
       </div>
       {checked && ("error" in checked ? <p className="empty" role="alert">{checked.error}</p> : (
-        <Suspense key={JSON.stringify([kind, keep, p.cursor])} fallback={<p className="empty wait" role="status">asking pullpush. this can take up to a minute.</p>}>
-          <LiveResults filters={checked.filters} text={p.q} first={p.cursor ? link({}) : undefined} next={base} />
-        </Suspense>
+        <LiveResults key={JSON.stringify([kind, keep, p.cursor])} filters={checked.filters} text={p.q} first={p.cursor ? link({}) : undefined} next={base} />
       ))}
       {r && ("error" in r ? <p className="empty" role="alert">{r.error}</p> : (
         <>
