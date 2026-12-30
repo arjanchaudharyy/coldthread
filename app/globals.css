@@ -45,6 +45,15 @@ footer { border-top: 1px solid var(--line); color: var(--mute); font-size: 14px;
 .filters select { background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none' stroke='%235d5e66' stroke-width='1.5'%3E%3Cpath d='M1 1l4 4 4-4'/%3E%3C/svg%3E") no-repeat right 12px center; }
 .filters :is(input, select):hover { border-color: #a9abb5; }
 
+.source { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 0; margin-top: 24px; font-size: 15px; }
+.source a { border: 1px solid var(--line); padding: 7px 14px; color: var(--mute); }
+.source a + a { margin-left: -1px; }
+.source a[aria-current] { border-color: var(--blue); color: var(--blue); position: relative; }
+.source span { color: var(--mute); font-size: 14px; margin-left: 14px; }
+.source + .tabs { margin-top: 18px; }
+.blue { color: var(--blue); }
+.wait { animation: wait 1.6s ease-in-out infinite alternate; }
+@keyframes wait { to { opacity: .45; } }
 .tabs { display: flex; align-items: center; gap: 24px; border-bottom: 1px solid var(--line); margin: 34px 0 28px; }
 .tabs > a { padding: 10px 0; color: var(--mute); border-bottom: 2px solid transparent; margin-bottom: -1px; }
 .tabs > a[aria-current] { color: var(--ink); border-color: var(--blue); font-weight: 500; }

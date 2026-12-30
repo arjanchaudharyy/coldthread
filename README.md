@@ -24,11 +24,18 @@ Tested on Node 26. It uses the SQLite and zstd support that is built into Node.
 The default source is the `Binxk/pushshift-reddit` mirror on Hugging Face. It ends at 2025-12.
 Later months are torrents, listed in the Arctic Shift repository.
 
+## Live lookup
+
+The search page can also ask PullPush, a public archive with newer data (seen up to October 2026).
+The server sends the search to pullpush.io and keeps answers in memory for ten minutes. PullPush is slow and can miss items.
+Live results are not saved, and export does not include them.
+
 ## Layout
 
 - `scripts/import.mjs`: streams dumps into the database
 - `lib/query.ts`: checks and parses request parameters
 - `lib/archive.ts`: all database reads
+- `lib/pullpush.ts`: live lookup
 - `app/api`: JSON routes, described at `/docs`
 
 ## Limits
