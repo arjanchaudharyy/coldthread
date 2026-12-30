@@ -8,7 +8,7 @@ Search old Reddit posts and comments from a database you own. It has a web inter
     npm run import          # 2005-06 to 2007-12, about 1.6 GB on disk
     npm run build && npm start
 
-Needs Node 24 or later (built-in SQLite and zstd).
+Tested on Node 26. It uses the SQLite and zstd support that is built into Node.
 
 ## Add data
 

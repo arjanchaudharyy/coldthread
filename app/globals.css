@@ -121,7 +121,7 @@ th, td { padding: 11px 16px 11px 0; border-bottom: 1px solid var(--line); }
 .comment .md { margin-top: 4px; }
 .count { display: none; }
 .comment:not([open]) > summary .count { display: inline; color: var(--blue); }
-.comment:target > .md { background: var(--tint); box-shadow: 0 0 0 6px var(--tint); }
+.comment:target > .md { border-left: 2px solid var(--blue); padding-left: 12px; }
 .route { padding: 20px 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
 .route p { color: var(--mute); margin: 4px 0; }
 .route a { color: var(--blue); font-size: 15px; }

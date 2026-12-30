@@ -19,7 +19,7 @@ export default function Docs() {
   return (
     <div className="wrap page narrow">
       <h1 className="title">api</h1>
-      <p className="lede">json over http, no key. paths and parameters follow the arctic shift api, so many of its scripts need only a new base url.</p>
+      <p className="lede">json over http, no key. paths and parameters are modelled on the arctic shift api. some details differ.</p>
       {ROUTES.map(([path, params, example]) => (
         <section className="route" key={path}><h2>{path}</h2><p>{params}</p><a href={example}>{example}</a></section>
       ))}
